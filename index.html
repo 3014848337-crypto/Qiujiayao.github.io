@@ -1,0 +1,1895 @@
+<!doctype html>
+<!-- Final reference-based portfolio -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="裘嘉瑶的个人影像作品集——看见、翻译美。">
+  <title>裘嘉瑶｜个人作品集</title>
+  <style>
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.13/300.css");
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.13/400.css");
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.13/500.css");
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.13/700.css");
+
+    :root {
+      --white: #ffffff;
+      --paper: #fafafa;
+      --ink: #111111;
+      --soft: #777777;
+      --faint: #b8b8b8;
+      --line: #dedede;
+      --pink: #df2e88;
+      --pink-deep: #b91865;
+      --film: #171717;
+      --lime: #c7d74a;
+      --blue: #15558d;
+      --orange: #e55d32;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --nav-h: 66px;
+      --page-pad: clamp(16px, 3vw, 48px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 22px);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      color: var(--white);
+      background: var(--pink);
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 300;
+      padding: 9px 13px;
+      color: var(--white);
+      background: var(--ink);
+      transform: translateY(-150%);
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: var(--page-pad);
+      right: var(--page-pad);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: relative;
+      min-height: var(--nav-h);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      border: 1px solid var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      pointer-events: auto;
+    }
+
+    .brand {
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 0 clamp(16px, 2vw, 27px);
+      text-decoration: none;
+    }
+
+    .brand__dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+
+    .brand__name {
+      font-size: clamp(17px, 1.8vw, 22px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .brand__meta {
+      color: var(--soft);
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .contact-toggle {
+      align-self: stretch;
+      min-width: clamp(116px, 11vw, 158px);
+      border: 0;
+      border-left: 1px solid var(--ink);
+      padding: 0 22px;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: color 160ms ease, background 160ms ease;
+    }
+
+    .contact-toggle::after {
+      content: " +";
+      color: var(--pink);
+      font-size: 14px;
+      transition: transform 180ms ease;
+      display: inline-block;
+    }
+
+    .contact-toggle:hover,
+    .contact-toggle:focus-visible {
+      color: var(--white);
+      background: var(--ink);
+      outline: none;
+    }
+
+    .contact-toggle[aria-expanded="true"]::after {
+      transform: rotate(45deg);
+    }
+
+    .contact-panel {
+      position: absolute;
+      top: calc(100% + 9px);
+      right: 0;
+      width: min(430px, calc(100vw - (var(--page-pad) * 2)));
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background: var(--white);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .contact-panel.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-panel__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 23px 22px 19px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-panel__eyebrow {
+      margin: 0 0 5px;
+      color: var(--soft);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .contact-panel h2 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-panel__mark {
+      color: var(--pink);
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 0.8;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr) auto;
+      align-items: center;
+      min-height: 72px;
+      padding: 0 18px;
+      background: var(--white);
+    }
+
+    .contact-row__label {
+      color: var(--soft);
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+    }
+
+    .contact-row__value {
+      min-width: 0;
+      overflow: hidden;
+      font-size: clamp(13px, 1.25vw, 16px);
+      font-weight: 400;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-button {
+      display: inline-grid;
+      width: 36px;
+      height: 36px;
+      margin-left: 9px;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-size: 8px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .copy-button:hover,
+    .copy-button:focus-visible,
+    .copy-button.is-copied {
+      color: var(--white);
+      background: var(--pink);
+      border-color: var(--pink);
+      outline: none;
+    }
+
+    .copy-button.is-copied {
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      right: var(--page-pad);
+      bottom: 22px;
+      z-index: 220;
+      padding: 11px 17px;
+      color: var(--white);
+      background: var(--ink);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(9px);
+      transition: opacity 170ms ease, transform 170ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: calc(var(--nav-h) + 48px) var(--page-pad) 26px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .hero-topline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--faint);
+      font-size: 7px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .hero-topline::before,
+    .hero-topline::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .hero-layout {
+      width: min(100%, 1180px);
+      min-height: max(510px, calc(100svh - var(--nav-h) - 150px));
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) minmax(280px, 430px) minmax(120px, 1fr);
+      gap: clamp(18px, 4vw, 70px);
+      align-items: center;
+      margin: 0 auto;
+    }
+
+    .hero-side {
+      align-self: center;
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero-side--right {
+      justify-items: end;
+    }
+
+    .hero-link {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .hero-link small {
+      color: var(--faint);
+      font-size: 6px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -4px;
+      height: 1px;
+      background: var(--pink);
+      transition: right 180ms ease;
+    }
+
+    .hero-link:hover::after,
+    .hero-link:focus-visible::after {
+      right: 0;
+    }
+
+    .portrait-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: stretch;
+      justify-content: center;
+    }
+
+    .portrait-cutout {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 390px);
+      max-height: min(62vh, 540px);
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.09));
+    }
+
+    .portrait-column::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 7%;
+      width: 46%;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.08);
+      filter: blur(9px);
+      transform: translateX(-50%);
+    }
+
+    .hero-contact {
+      position: relative;
+      z-index: 3;
+      margin-top: -3px;
+      padding: 4px 2px;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+
+    .hero-contact:hover,
+    .hero-contact:focus-visible {
+      color: var(--pink);
+      border-color: var(--pink);
+      outline: none;
+    }
+
+    .hero-identity {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 18px;
+      margin: 6px 0 0;
+    }
+
+    .hero-identity h1 {
+      margin: 0;
+      font-size: clamp(24px, 2.7vw, 36px);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+    }
+
+    .hero-identity span {
+      color: var(--soft);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-statement {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 21px;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(14px, 1.7vw, 20px);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-align: center;
+    }
+
+    .hero-statement span {
+      color: var(--pink);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      right: var(--page-pad);
+      bottom: 21px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--faint);
+      font-size: 7px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .scroll-cue::after {
+      content: "↓";
+      color: var(--ink);
+      font-size: 14px;
+      animation: nudge 2s ease-in-out infinite;
+    }
+
+    .works {
+      position: relative;
+      padding: clamp(70px, 9vw, 120px) var(--page-pad) 0;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+
+    .works-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      max-width: 1180px;
+      margin: 0 auto 28px;
+    }
+
+    .works-head::before,
+    .works-head::after {
+      content: "";
+      height: 1px;
+      background: var(--line);
+    }
+
+    .works-head__title {
+      margin: 0 24px;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-align: center;
+    }
+
+    .works-layout {
+      width: min(100%, 1080px);
+      display: grid;
+      grid-template-columns: 100px minmax(0, 500px) 100px;
+      justify-content: center;
+      gap: clamp(24px, 6vw, 88px);
+      align-items: start;
+      margin: 0 auto;
+    }
+
+    .work-filters {
+      position: sticky;
+      top: calc(var(--nav-h) + 28px);
+      display: grid;
+      gap: 22px;
+      padding-top: 30px;
+    }
+
+    .filter-button {
+      display: grid;
+      justify-items: start;
+      gap: 7px;
+      padding: 0;
+      border: 0;
+      color: var(--faint);
+      background: transparent;
+      font-size: 7px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: color 160ms ease;
+    }
+
+    .filter-button__icon {
+      position: relative;
+      display: block;
+      width: 25px;
+      height: 20px;
+      border: 4px solid currentColor;
+      border-radius: 4px;
+      background: transparent;
+      transition: transform 180ms ease;
+    }
+
+    .filter-button__icon::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 7px;
+      height: 7px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+
+    .filter-button__icon::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .filter-button[data-filter="ai"] .filter-button__icon {
+      border-radius: 50%;
+    }
+
+    .filter-button:hover,
+    .filter-button:focus-visible,
+    .filter-button.is-active {
+      color: var(--pink);
+      outline: none;
+    }
+
+    .filter-button:hover .filter-button__icon,
+    .filter-button.is-active .filter-button__icon {
+      transform: rotate(-7deg) scale(1.12);
+    }
+
+    .filmstrip {
+      position: relative;
+      width: 100%;
+      padding: 17px 21px;
+      border: 1px solid var(--pink-deep);
+      border-radius: 8px;
+      background: var(--pink);
+      box-shadow: 0 15px 45px rgba(223, 46, 136, 0.1);
+    }
+
+    .filmstrip::before,
+    .filmstrip::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      bottom: 22px;
+      z-index: 4;
+      width: 12px;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--white) 0 12px,
+        transparent 12px 28px
+      );
+    }
+
+    .filmstrip::before {
+      left: 4px;
+    }
+
+    .filmstrip::after {
+      right: 4px;
+    }
+
+    .film-scroll {
+      position: relative;
+      display: grid;
+      gap: 5px;
+      max-height: min(72vh, 720px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      background: #111111;
+      cursor: grab;
+    }
+
+    .film-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .film-scroll.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      user-select: none;
+    }
+
+    .work-card {
+      min-width: 0;
+      scroll-snap-align: center;
+      background: #111111;
+    }
+
+    .work-card[hidden] {
+      display: none;
+    }
+
+    .work-video {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #111111;
+    }
+
+    .work-video video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #111111;
+    }
+
+    .custom-player {
+      position: relative;
+      height: 100%;
+      background: #111111;
+    }
+
+    .custom-player video {
+      cursor: pointer;
+    }
+
+    .player-splash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+      color: var(--white);
+      background: rgba(0, 0, 0, 0.38);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      backdrop-filter: blur(5px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .custom-player.is-playing .player-splash {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    .player-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 58px 58px;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      padding: 8px 10px;
+      color: var(--white);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.16));
+    }
+
+    .player-button {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      color: var(--white);
+      background: transparent;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .player-button:hover,
+    .player-button:focus-visible {
+      color: var(--pink);
+      outline: none;
+    }
+
+    .player-seek {
+      width: 100%;
+      height: 12px;
+      margin: 0;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .player-seek::-webkit-slider-runnable-track {
+      height: 2px;
+      background: linear-gradient(
+        to right,
+        var(--pink) 0 var(--played, 0%),
+        rgba(255, 255, 255, 0.42) var(--played, 0%) 100%
+      );
+    }
+
+    .player-seek::-webkit-slider-thumb {
+      width: 8px;
+      height: 8px;
+      margin-top: -3px;
+      appearance: none;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .player-seek::-moz-range-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .player-seek::-moz-range-progress {
+      height: 2px;
+      background: var(--pink);
+    }
+
+    .player-seek::-moz-range-thumb {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .player-time {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 6px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .speed-select {
+      width: 58px;
+      height: 24px;
+      padding: 0 4px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 0;
+      color: var(--white);
+      background: transparent;
+      font: inherit;
+      font-size: 6px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .speed-select option {
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .speed-select:focus-visible {
+      border-color: var(--pink);
+      outline: none;
+    }
+
+    .work-label {
+      position: absolute;
+      left: 9px;
+      top: 9px;
+      z-index: 3;
+      padding: 4px 6px;
+      color: var(--white);
+      background: rgba(0, 0, 0, 0.66);
+      font-size: 6px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      pointer-events: none;
+    }
+
+    .work-card[data-type="ai"] .work-label {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .work-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 47px;
+      padding: 8px 12px;
+      color: var(--white);
+      background: #111111;
+      border-top: 1px solid #292929;
+    }
+
+    .work-caption__title {
+      margin: 0;
+      color: #e7e7e7;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    .work-caption__meta {
+      flex: 0 0 auto;
+      color: #777777;
+      font-size: 6px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .work-side {
+      position: sticky;
+      top: calc(var(--nav-h) + 28px);
+      display: grid;
+      gap: 22px;
+      justify-items: end;
+      padding-top: 31px;
+      color: var(--soft);
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .work-side strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .film-controls {
+      display: grid;
+      gap: 7px;
+    }
+
+    .film-arrow {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+
+    .film-arrow:hover,
+    .film-arrow:focus-visible {
+      color: var(--pink);
+      border-color: var(--pink);
+      outline: none;
+    }
+
+    .film-arrow:disabled {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+
+    .film-dots {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      padding-top: 4px;
+    }
+
+    .film-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--faint);
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .film-dot.is-active {
+      background: var(--pink);
+      transform: scale(1.7);
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: clamp(70px, 9vw, 120px) auto;
+      padding: 0 var(--page-pad);
+      text-align: center;
+    }
+
+    .intro__small {
+      margin: 0 0 13px;
+      color: var(--soft);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    .intro__copy {
+      margin: 0;
+      font-size: clamp(13px, 1.4vw, 16px);
+      font-weight: 300;
+      line-height: 2;
+      letter-spacing: 0.06em;
+    }
+
+    .intro__copy span {
+      color: var(--pink);
+    }
+
+    .intro__tags {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 22px;
+      color: var(--faint);
+      font-size: 7px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .site-footer {
+      overflow: hidden;
+      color: var(--white);
+      background: #0d0d0d;
+    }
+
+    .pixel-parade {
+      position: relative;
+      height: 60px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .pixel-parade__track {
+      position: absolute;
+      top: 11px;
+      left: 0;
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: parade 32s linear infinite;
+    }
+
+    .pixel-chair {
+      position: relative;
+      width: 42px;
+      height: 38px;
+      flex: 0 0 42px;
+    }
+
+    .pixel-chair::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 1px;
+      width: 24px;
+      height: 15px;
+      border: 5px solid #503c31;
+      border-bottom-width: 4px;
+      background: var(--chair-color, var(--orange));
+      box-shadow:
+        -4px 9px 0 #503c31,
+        28px 9px 0 #503c31,
+        -6px 23px 0 #503c31,
+        28px 23px 0 #503c31;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 30px;
+      padding: 42px var(--page-pad) 45px;
+    }
+
+    .footer-name {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 86px);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    .footer-meta {
+      margin: 0;
+      color: #777777;
+      font-size: 7px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      line-height: 1.9;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .footer-meta a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    @keyframes nudge {
+      0%,
+      100% { transform: translateY(-2px); }
+      50% { transform: translateY(4px); }
+    }
+
+    @keyframes parade {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout {
+        grid-template-columns: 72px minmax(250px, 390px) 72px;
+        gap: 14px;
+      }
+
+      .works-layout {
+        grid-template-columns: 66px minmax(0, 500px) 66px;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --nav-h: 58px;
+      }
+
+      .site-header {
+        top: max(8px, env(safe-area-inset-top));
+      }
+
+      .brand {
+        gap: 10px;
+        padding: 0 13px;
+      }
+
+      .brand__name {
+        font-size: 17px;
+      }
+
+      .brand__meta {
+        display: none;
+      }
+
+      .contact-toggle {
+        min-width: 102px;
+        padding: 0 11px;
+        font-size: 9px;
+      }
+
+      .contact-panel {
+        width: 100%;
+      }
+
+      .contact-row {
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        padding: 0 14px 0 17px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-h) + 58px);
+      }
+
+      .hero-layout {
+        min-height: 550px;
+        grid-template-columns: 42px minmax(0, 1fr) 42px;
+        gap: 5px;
+      }
+
+      .hero-link {
+        max-width: 44px;
+        font-size: 9px;
+        line-height: 1.5;
+      }
+
+      .hero-link small {
+        display: none;
+      }
+
+      .portrait-cutout {
+        width: min(100%, 330px);
+        max-height: 460px;
+      }
+
+      .hero-identity {
+        gap: 10px;
+        margin-top: 1px;
+      }
+
+      .hero-identity h1 {
+        font-size: 23px;
+      }
+
+      .hero-identity span {
+        font-size: 8px;
+      }
+
+      .hero-statement {
+        bottom: 16px;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+
+      .works {
+        padding-top: 78px;
+      }
+
+      .works-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .work-filters {
+        position: static;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        padding-top: 0;
+      }
+
+      .filter-button {
+        justify-items: center;
+      }
+
+      .filter-button__icon {
+        width: 23px;
+        height: 18px;
+      }
+
+      .filmstrip {
+        width: min(100%, 480px);
+        align-self: center;
+      }
+
+      .work-side {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 0;
+      }
+
+      .film-controls {
+        display: flex;
+      }
+
+      .film-dots {
+        display: none;
+      }
+
+      .intro {
+        margin-block: 78px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-layout {
+        min-height: 500px;
+      }
+
+      .portrait-cutout {
+        max-height: 420px;
+      }
+
+      .hero-link {
+        font-size: 8px;
+      }
+
+      .filmstrip {
+        padding: 14px 17px;
+      }
+
+      .film-scroll {
+        max-height: 66vh;
+      }
+
+      .work-caption__meta {
+        font-size: 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="#home" aria-label="裘嘉瑶作品集首页">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">裘嘉瑶</span>
+        <span class="brand__meta">Personal Portfolio 2026</span>
+      </a>
+      <button class="contact-toggle" type="button" id="contactToggle" aria-expanded="false" aria-controls="contactPanel">
+        联系我
+      </button>
+
+      <aside class="contact-panel" id="contactPanel" aria-label="联系方式" aria-hidden="true">
+        <div class="contact-panel__head">
+          <div>
+            <p class="contact-panel__eyebrow">Get in touch</p>
+            <h2>联系我</h2>
+          </div>
+          <span class="contact-panel__mark" aria-hidden="true">•</span>
+        </div>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="contact-row__label">EMAIL</span>
+            <span class="contact-row__value" id="emailValue">3014848337@qq.com</span>
+            <button class="copy-button" type="button" data-copy-target="emailValue" aria-label="复制邮箱">复制</button>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row__label">PHONE</span>
+            <span class="contact-row__value" id="phoneValue">18757547445</span>
+            <button class="copy-button" type="button" data-copy-target="phoneValue" aria-label="复制手机号">复制</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <p class="hero-topline">Portfolio / Film / AI / 2028</p>
+
+      <div class="hero-layout">
+        <nav class="hero-side hero-side--left" aria-label="作品导航">
+          <a class="hero-link" href="#works">
+            作品
+            <small>Selected Works</small>
+          </a>
+        </nav>
+
+        <div class="portrait-column">
+          <img class="portrait-cutout" src="images/portrait-cutout.png" alt="裘嘉瑶本人透明背景人像" width="571" height="720">
+          <button class="hero-contact" type="button" id="heroContact">联系我</button>
+          <div class="hero-identity">
+            <h1 id="heroTitle">裘嘉瑶</h1>
+            <span>本科 · 2028 届</span>
+          </div>
+        </div>
+
+        <nav class="hero-side hero-side--right" aria-label="个人经历导航">
+          <a class="hero-link" href="#profile">
+            个人经历
+            <small>Profile / Education</small>
+          </a>
+        </nav>
+      </div>
+
+      <p class="hero-statement">看见，<span>翻译</span>美。</p>
+      <a class="scroll-cue" href="#works">Scroll to works</a>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="worksHeading">
+      <div class="works-head">
+        <h2 class="works-head__title" id="worksHeading">作品 · FILM WORKS · 07</h2>
+      </div>
+
+      <div class="works-layout">
+        <aside class="work-filters" aria-label="筛选作品">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">
+            <span class="filter-button__icon" aria-hidden="true"></span>
+            全部
+          </button>
+          <button class="filter-button" type="button" data-filter="real" aria-pressed="false">
+            <span class="filter-button__icon" aria-hidden="true"></span>
+            实拍
+          </button>
+          <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">
+            <span class="filter-button__icon" aria-hidden="true"></span>
+            AI
+          </button>
+        </aside>
+
+        <div class="filmstrip">
+          <div class="film-scroll" id="filmScroll" tabindex="0" aria-label="纵向电影胶片作品列表">
+            <article class="work-card" data-type="real">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/chun-he.jpg" aria-label="实拍作品《春禾》">
+                    <source src="videos/01.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《春禾》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《春禾》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《春禾》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《春禾》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">实拍 / LIVE 01</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">春禾</h3>
+                <span class="work-caption__meta">Live Action · 04:28</span>
+              </div>
+            </article>
+
+            <article class="work-card" data-type="real">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/kou-qi.jpg" aria-label="实拍作品《口气》">
+                    <source src="videos/02.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《口气》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《口气》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《口气》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《口气》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">实拍 / LIVE 02</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">口气</h3>
+                <span class="work-caption__meta">Live Action · 00:15</span>
+              </div>
+            </article>
+
+            <article class="work-card" data-type="real">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/roam-xppen.jpg" aria-label="实拍作品《漫游 xppen》">
+                    <source src="videos/03.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《漫游 xppen》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《漫游 xppen》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《漫游 xppen》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《漫游 xppen》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">实拍 / LIVE 03</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">漫游 xppen</h3>
+                <span class="work-caption__meta">Live Action · 00:30</span>
+              </div>
+            </article>
+
+            <article class="work-card" data-type="real">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/bubble-persona.jpg" aria-label="实拍作品《你的专属泡泡人格》">
+                    <source src="videos/04.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《你的专属泡泡人格》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《你的专属泡泡人格》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《你的专属泡泡人格》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《你的专属泡泡人格》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">实拍 / LIVE 04</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">你的专属泡泡人格</h3>
+                <span class="work-caption__meta">Live Action · 00:15</span>
+              </div>
+            </article>
+
+            <article class="work-card" data-type="real">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/backward-river.jpg" aria-label="实拍作品《在向后的河流中》">
+                    <source src="videos/05.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《在向后的河流中》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《在向后的河流中》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《在向后的河流中》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《在向后的河流中》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">实拍 / LIVE 05</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">在向后的河流中</h3>
+                <span class="work-caption__meta">Live Action · 22:00</span>
+              </div>
+            </article>
+
+            <article class="work-card" data-type="ai">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/shu-yuan.jpg" aria-label="AI 作品《舒芫》">
+                    <source src="videos/06.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《舒芫》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《舒芫》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《舒芫》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《舒芫》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">AI / FILM 06</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">舒芫</h3>
+                <span class="work-caption__meta">AI Film · 00:42</span>
+              </div>
+            </article>
+
+            <article class="work-card" data-type="ai">
+              <div class="work-video">
+                <div class="custom-player" data-player>
+                  <video preload="metadata" playsinline poster="images/dragon-knight.jpg" aria-label="AI 作品《我想成为龙骑士》">
+                    <source src="videos/07.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                  </video>
+                  <button class="player-splash" type="button" data-play-toggle aria-label="播放《我想成为龙骑士》">▶</button>
+                  <div class="player-controls">
+                    <button class="player-button" type="button" data-play-toggle aria-label="播放或暂停《我想成为龙骑士》">▶</button>
+                    <input class="player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="《我想成为龙骑士》播放进度">
+                    <span class="player-time" data-time>0:00 / --:--</span>
+                    <select class="speed-select" aria-label="《我想成为龙骑士》播放倍速">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="work-label">AI / FILM 07</span>
+              </div>
+              <div class="work-caption">
+                <h3 class="work-caption__title">我想成为龙骑士</h3>
+                <span class="work-caption__meta">AI Film · 02:56</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="work-side" aria-label="作品滑动控制">
+          <div><strong>Selected works</strong><br>05 live / 02 AI</div>
+          <div class="film-controls">
+            <button class="film-arrow" id="prevWork" type="button" aria-label="上一个作品">↑</button>
+            <button class="film-arrow" id="nextWork" type="button" aria-label="下一个作品">↓</button>
+          </div>
+          <div class="film-dots" id="filmDots" aria-hidden="true"></div>
+          <div id="visibleCount">07 / 07</div>
+        </aside>
+      </div>
+
+      <div class="intro" id="profile">
+        <p class="intro__small">HELLO, I AM QIU JIAYAO</p>
+        <p class="intro__copy">
+          我是裘嘉瑶，本科 2028 届。以影像观察世界，也以影像<span>翻译美</span>。
+        </p>
+        <div class="intro__tags" aria-label="创作方向">
+          <span>实拍影像</span>
+          <span>AI 影像</span>
+          <span>视觉叙事</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="pixel-parade" aria-hidden="true">
+      <div class="pixel-parade__track" id="pixelTrack"></div>
+    </div>
+    <div class="footer-inner">
+      <p class="footer-name">裘嘉瑶 / QIU JIAYAO</p>
+      <p class="footer-meta">
+        Portfolio 2026<br>
+        <a href="#home">Back to top ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+  <script>
+    (() => {
+      const contactToggle = document.getElementById("contactToggle");
+      const contactPanel = document.getElementById("contactPanel");
+      const heroContact = document.getElementById("heroContact");
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      const setContactOpen = (open) => {
+        contactToggle.setAttribute("aria-expanded", String(open));
+        contactPanel.classList.toggle("is-open", open);
+        contactPanel.setAttribute("aria-hidden", String(!open));
+      };
+
+      const openContact = () => {
+        setContactOpen(true);
+        contactPanel.querySelector(".copy-button").focus({ preventScroll: true });
+      };
+
+      contactToggle.addEventListener("click", () => {
+        setContactOpen(contactToggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      heroContact.addEventListener("click", openContact);
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".topbar") && event.target !== heroContact) {
+          setContactOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setContactOpen(false);
+          contactToggle.focus();
+        }
+      });
+
+      const showToast = (message) => {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 1600);
+      };
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+      };
+
+      document.querySelectorAll(".copy-button").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const target = document.getElementById(button.dataset.copyTarget);
+          try {
+            await copyText(target.textContent.trim());
+            button.textContent = "✓";
+            button.classList.add("is-copied");
+            showToast("联系方式已复制");
+            window.setTimeout(() => {
+              button.textContent = "复制";
+              button.classList.remove("is-copied");
+            }, 1500);
+          } catch (error) {
+            showToast("复制失败，请手动选择");
+          }
+        });
+      });
+
+      const players = Array.from(document.querySelectorAll(".custom-player"));
+      const allVideos = Array.from(document.querySelectorAll(".work-video video"));
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
+        const total = Math.floor(seconds);
+        const minutes = Math.floor(total / 60);
+        const remainder = String(total % 60).padStart(2, "0");
+        return `${minutes}:${remainder}`;
+      };
+
+      players.forEach((player) => {
+        const video = player.querySelector("video");
+        const playButtons = player.querySelectorAll("[data-play-toggle]");
+        const seek = player.querySelector(".player-seek");
+        const time = player.querySelector("[data-time]");
+        const speed = player.querySelector(".speed-select");
+
+        const syncPlayer = () => {
+          const isPlaying = !video.paused && !video.ended;
+          player.classList.toggle("is-playing", isPlaying);
+          playButtons.forEach((button) => {
+            button.textContent = isPlaying ? "❚❚" : "▶";
+          });
+          const duration = video.duration;
+          const progress = Number.isFinite(duration) && duration > 0 ? (video.currentTime / duration) * 100 : 0;
+          seek.value = String(progress);
+          seek.style.setProperty("--played", `${progress}%`);
+          time.textContent = `${formatTime(video.currentTime)} / ${formatTime(duration)}`;
+        };
+
+        const togglePlayback = async () => {
+          if (video.paused || video.ended) {
+            allVideos.forEach((other) => {
+              if (other !== video) other.pause();
+            });
+            try {
+              await video.play();
+            } catch (error) {
+              syncPlayer();
+            }
+          } else {
+            video.pause();
+          }
+        };
+
+        playButtons.forEach((button) => button.addEventListener("click", togglePlayback));
+        video.addEventListener("click", togglePlayback);
+        video.addEventListener("contextmenu", (event) => event.preventDefault());
+        video.addEventListener("play", syncPlayer);
+        video.addEventListener("pause", syncPlayer);
+        video.addEventListener("ended", syncPlayer);
+        video.addEventListener("timeupdate", syncPlayer);
+        video.addEventListener("loadedmetadata", syncPlayer);
+        video.addEventListener("durationchange", syncPlayer);
+
+        seek.addEventListener("input", () => {
+          if (!Number.isFinite(video.duration)) return;
+          video.currentTime = (Number(seek.value) / 100) * video.duration;
+          syncPlayer();
+        });
+
+        speed.addEventListener("change", () => {
+          video.playbackRate = Number(speed.value);
+        });
+
+        syncPlayer();
+      });
+
+      const filmScroll = document.getElementById("filmScroll");
+      const prevButton = document.getElementById("prevWork");
+      const nextButton = document.getElementById("nextWork");
+      const visibleCount = document.getElementById("visibleCount");
+      const filmDots = document.getElementById("filmDots");
+      const filterButtons = document.querySelectorAll(".filter-button");
+      const cards = Array.from(document.querySelectorAll(".work-card"));
+      let isDragging = false;
+      let dragStartY = 0;
+      let dragStartScroll = 0;
+
+      const visibleCards = () => cards.filter((card) => !card.hidden);
+
+      const getStep = () => {
+        const card = visibleCards()[0];
+        if (!card) return filmScroll.clientHeight;
+        const gap = Number.parseFloat(window.getComputedStyle(filmScroll).rowGap) || 0;
+        return card.getBoundingClientRect().height + gap;
+      };
+
+      const buildDots = () => {
+        filmDots.replaceChildren();
+        visibleCards().forEach((card, index) => {
+          const dot = document.createElement("span");
+          dot.className = "film-dot";
+          if (index === 0) dot.classList.add("is-active");
+          filmDots.appendChild(dot);
+        });
+      };
+
+      const updateControls = () => {
+        const maxScroll = Math.max(0, filmScroll.scrollHeight - filmScroll.clientHeight);
+        prevButton.disabled = filmScroll.scrollTop <= 3;
+        nextButton.disabled = filmScroll.scrollTop >= maxScroll - 3;
+        const activeIndex = Math.min(
+          visibleCards().length - 1,
+          Math.max(0, Math.round(filmScroll.scrollTop / Math.max(1, getStep())))
+        );
+        filmDots.querySelectorAll(".film-dot").forEach((dot, index) => {
+          dot.classList.toggle("is-active", index === activeIndex);
+        });
+      };
+
+      prevButton.addEventListener("click", () => {
+        filmScroll.scrollBy({ top: -getStep(), behavior: "smooth" });
+      });
+
+      nextButton.addEventListener("click", () => {
+        filmScroll.scrollBy({ top: getStep(), behavior: "smooth" });
+      });
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          cards.forEach((card) => {
+            card.hidden = filter !== "all" && card.dataset.type !== filter;
+            if (card.hidden) {
+              card.querySelectorAll("video").forEach((video) => video.pause());
+            }
+          });
+          visibleCount.textContent = `${String(visibleCards().length).padStart(2, "0")} / 07`;
+          filmScroll.scrollTo({ top: 0, behavior: "auto" });
+          buildDots();
+          window.requestAnimationFrame(updateControls);
+        });
+      });
+
+      filmScroll.addEventListener("scroll", updateControls, { passive: true });
+      window.addEventListener("resize", updateControls);
+
+      filmScroll.addEventListener("pointerdown", (event) => {
+        if (event.target.closest("video, button, input, select")) return;
+        isDragging = true;
+        dragStartY = event.clientY;
+        dragStartScroll = filmScroll.scrollTop;
+        filmScroll.classList.add("is-dragging");
+        filmScroll.setPointerCapture(event.pointerId);
+      });
+
+      filmScroll.addEventListener("pointermove", (event) => {
+        if (!isDragging) return;
+        filmScroll.scrollTop = dragStartScroll - (event.clientY - dragStartY);
+      });
+
+      const endDrag = (event) => {
+        if (!isDragging) return;
+        isDragging = false;
+        filmScroll.classList.remove("is-dragging");
+        if (filmScroll.hasPointerCapture(event.pointerId)) {
+          filmScroll.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      filmScroll.addEventListener("pointerup", endDrag);
+      filmScroll.addEventListener("pointercancel", endDrag);
+
+      filmScroll.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowUp" ? -1 : 1;
+        filmScroll.scrollBy({ top: direction * getStep(), behavior: "smooth" });
+      });
+
+      const pixelTrack = document.getElementById("pixelTrack");
+      const colors = ["#e55d32", "#c7d74a", "#df2e88", "#15558d", "#ebe9e4", "#d3a836"];
+      const fragment = document.createDocumentFragment();
+      for (let index = 0; index < 36; index += 1) {
+        const chair = document.createElement("span");
+        chair.className = "pixel-chair";
+        chair.style.setProperty("--chair-color", colors[index % colors.length]);
+        fragment.appendChild(chair);
+      }
+      pixelTrack.appendChild(fragment);
+      pixelTrack.innerHTML += pixelTrack.innerHTML;
+
+      buildDots();
+      updateControls();
+    })();
+  </script>
+</body>
+</html>
